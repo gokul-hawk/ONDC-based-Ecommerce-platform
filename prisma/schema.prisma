@@ -1,0 +1,91 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated"
+  
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum Role{
+  BUYER
+  SELLER
+  LOGISTICS
+}
+
+model User{
+  id String @id @default(uuid())
+  email String @unique
+  passwordHash String @map("password_hash")
+  name String
+  role Role @default(BUYER)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  sellerProfile SellerProfile?
+  logisticsProfile LogisticsProfile?
+  @@map("users")
+}
+
+model SellerProfile{
+  id  String  @id @default(uuid())
+  userId String @unique @map("user_id")
+  user  User  @relation(fields:[userId],references:[id],onDelete: Cascade)
+  storeName String @map("store_name")
+  gstin   String @unique
+  storeAddress String @map("store_address") @db.Text
+  lat Float
+  lng Float
+
+  products Product[]
+  analytics StoreAnalytics[]
+  @@map("seller_profiles")
+}
+
+model LogisticsProfile{
+  id  String  @id @default(uuid())
+  userId  String  @unique @map("user_id")
+  user  User  @relation(fields:[userId],references:[id],onDelete:Cascade)
+  companyName String @map("company_name")
+  licenseNo String @unique @map("license_no")
+  baseCharge Float @map("base_charge")
+  perKmCharge Float @map("per_km_charge")
+  @@map("logistic_profiles")
+}
+
+model Product{
+  id String @id @default(uuid())
+  storeId String @map("store_id")
+  store SellerProfile @relation(fields:[storeId],references:[id],onDelete: Cascade)
+  name String
+  description String @db.Text
+  keywords String @db.Text
+  price Float
+  sku String @unique
+  inventory Int @default(0)
+  isAvailable Boolean @default(true) @map("is_available")
+  weightInGms Float @map("weight_in_gms")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([storeId])
+  @@map("products")
+
+}
+
+model StoreAnalytics{
+  id String @id @default(uuid())
+  storeId String @map("store_id")
+  store SellerProfile @relation(fields:[storeId],references:[id],onDelete: Cascade)
+  date DateTime @default(now())
+  visitorCount Int @default(0) @map("visitor_count")
+  topSearches String @db.Text
+
+  @@index([storeId,date])
+  @@map("store_analystics")
+}
