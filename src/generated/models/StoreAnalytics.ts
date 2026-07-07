@@ -226,7 +226,6 @@ export type StoreAnalyticsOrderByWithRelationInput = {
   visitorCount?: Prisma.SortOrder
   topSearches?: Prisma.SortOrder
   store?: Prisma.SellerProfileOrderByWithRelationInput
-  _relevance?: Prisma.StoreAnalyticsOrderByRelevanceInput
 }
 
 export type StoreAnalyticsWhereUniqueInput = Prisma.AtLeast<{
@@ -328,12 +327,6 @@ export type StoreAnalyticsListRelationFilter = {
 
 export type StoreAnalyticsOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
-}
-
-export type StoreAnalyticsOrderByRelevanceInput = {
-  fields: Prisma.StoreAnalyticsOrderByRelevanceFieldEnum | Prisma.StoreAnalyticsOrderByRelevanceFieldEnum[]
-  sort: Prisma.SortOrder
-  search: string
 }
 
 export type StoreAnalyticsCountOrderByAggregateInput = {
@@ -500,7 +493,23 @@ export type StoreAnalyticsSelect<ExtArgs extends runtime.Types.Extensions.Intern
   store?: boolean | Prisma.SellerProfileDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["storeAnalytics"]>
 
+export type StoreAnalyticsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  storeId?: boolean
+  date?: boolean
+  visitorCount?: boolean
+  topSearches?: boolean
+  store?: boolean | Prisma.SellerProfileDefaultArgs<ExtArgs>
+}, ExtArgs["result"]["storeAnalytics"]>
 
+export type StoreAnalyticsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  storeId?: boolean
+  date?: boolean
+  visitorCount?: boolean
+  topSearches?: boolean
+  store?: boolean | Prisma.SellerProfileDefaultArgs<ExtArgs>
+}, ExtArgs["result"]["storeAnalytics"]>
 
 export type StoreAnalyticsSelectScalar = {
   id?: boolean
@@ -512,6 +521,12 @@ export type StoreAnalyticsSelectScalar = {
 
 export type StoreAnalyticsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "storeId" | "date" | "visitorCount" | "topSearches", ExtArgs["result"]["storeAnalytics"]>
 export type StoreAnalyticsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  store?: boolean | Prisma.SellerProfileDefaultArgs<ExtArgs>
+}
+export type StoreAnalyticsIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  store?: boolean | Prisma.SellerProfileDefaultArgs<ExtArgs>
+}
+export type StoreAnalyticsIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   store?: boolean | Prisma.SellerProfileDefaultArgs<ExtArgs>
 }
 
@@ -644,6 +659,30 @@ export interface StoreAnalyticsDelegate<ExtArgs extends runtime.Types.Extensions
   createMany<T extends StoreAnalyticsCreateManyArgs>(args?: Prisma.SelectSubset<T, StoreAnalyticsCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
+   * Create many StoreAnalytics and returns the data saved in the database.
+   * @param {StoreAnalyticsCreateManyAndReturnArgs} args - Arguments to create many StoreAnalytics.
+   * @example
+   * // Create many StoreAnalytics
+   * const storeAnalytics = await prisma.storeAnalytics.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many StoreAnalytics and only return the `id`
+   * const storeAnalyticsWithIdOnly = await prisma.storeAnalytics.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends StoreAnalyticsCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, StoreAnalyticsCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StoreAnalyticsPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
    * Delete a StoreAnalytics.
    * @param {StoreAnalyticsDeleteArgs} args - Arguments to delete one StoreAnalytics.
    * @example
@@ -706,6 +745,36 @@ export interface StoreAnalyticsDelegate<ExtArgs extends runtime.Types.Extensions
    * 
    */
   updateMany<T extends StoreAnalyticsUpdateManyArgs>(args: Prisma.SelectSubset<T, StoreAnalyticsUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more StoreAnalytics and returns the data updated in the database.
+   * @param {StoreAnalyticsUpdateManyAndReturnArgs} args - Arguments to update many StoreAnalytics.
+   * @example
+   * // Update many StoreAnalytics
+   * const storeAnalytics = await prisma.storeAnalytics.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more StoreAnalytics and only return the `id`
+   * const storeAnalyticsWithIdOnly = await prisma.storeAnalytics.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends StoreAnalyticsUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, StoreAnalyticsUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StoreAnalyticsPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one StoreAnalytics.
@@ -1139,6 +1208,29 @@ export type StoreAnalyticsCreateManyArgs<ExtArgs extends runtime.Types.Extension
 }
 
 /**
+ * StoreAnalytics createManyAndReturn
+ */
+export type StoreAnalyticsCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StoreAnalytics
+   */
+  select?: Prisma.StoreAnalyticsSelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the StoreAnalytics
+   */
+  omit?: Prisma.StoreAnalyticsOmit<ExtArgs> | null
+  /**
+   * The data used to create many StoreAnalytics.
+   */
+  data: Prisma.StoreAnalyticsCreateManyInput | Prisma.StoreAnalyticsCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StoreAnalyticsIncludeCreateManyAndReturn<ExtArgs> | null
+}
+
+/**
  * StoreAnalytics update
  */
 export type StoreAnalyticsUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1180,6 +1272,36 @@ export type StoreAnalyticsUpdateManyArgs<ExtArgs extends runtime.Types.Extension
    * Limit how many StoreAnalytics to update.
    */
   limit?: number
+}
+
+/**
+ * StoreAnalytics updateManyAndReturn
+ */
+export type StoreAnalyticsUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StoreAnalytics
+   */
+  select?: Prisma.StoreAnalyticsSelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the StoreAnalytics
+   */
+  omit?: Prisma.StoreAnalyticsOmit<ExtArgs> | null
+  /**
+   * The data used to update StoreAnalytics.
+   */
+  data: Prisma.XOR<Prisma.StoreAnalyticsUpdateManyMutationInput, Prisma.StoreAnalyticsUncheckedUpdateManyInput>
+  /**
+   * Filter which StoreAnalytics to update
+   */
+  where?: Prisma.StoreAnalyticsWhereInput
+  /**
+   * Limit how many StoreAnalytics to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StoreAnalyticsIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

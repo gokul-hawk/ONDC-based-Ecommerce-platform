@@ -252,7 +252,6 @@ export type SellerProfileOrderByWithRelationInput = {
   user?: Prisma.UserOrderByWithRelationInput
   products?: Prisma.ProductOrderByRelationAggregateInput
   analytics?: Prisma.StoreAnalyticsOrderByRelationAggregateInput
-  _relevance?: Prisma.SellerProfileOrderByRelevanceInput
 }
 
 export type SellerProfileWhereUniqueInput = Prisma.AtLeast<{
@@ -379,12 +378,6 @@ export type SellerProfileUncheckedUpdateManyInput = {
 export type SellerProfileNullableScalarRelationFilter = {
   is?: Prisma.SellerProfileWhereInput | null
   isNot?: Prisma.SellerProfileWhereInput | null
-}
-
-export type SellerProfileOrderByRelevanceInput = {
-  fields: Prisma.SellerProfileOrderByRelevanceFieldEnum | Prisma.SellerProfileOrderByRelevanceFieldEnum[]
-  sort: Prisma.SortOrder
-  search: string
 }
 
 export type SellerProfileCountOrderByAggregateInput = {
@@ -734,7 +727,27 @@ export type SellerProfileSelect<ExtArgs extends runtime.Types.Extensions.Interna
   _count?: boolean | Prisma.SellerProfileCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["sellerProfile"]>
 
+export type SellerProfileSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  userId?: boolean
+  storeName?: boolean
+  gstin?: boolean
+  storeAddress?: boolean
+  lat?: boolean
+  lng?: boolean
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+}, ExtArgs["result"]["sellerProfile"]>
 
+export type SellerProfileSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  userId?: boolean
+  storeName?: boolean
+  gstin?: boolean
+  storeAddress?: boolean
+  lat?: boolean
+  lng?: boolean
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+}, ExtArgs["result"]["sellerProfile"]>
 
 export type SellerProfileSelectScalar = {
   id?: boolean
@@ -752,6 +765,12 @@ export type SellerProfileInclude<ExtArgs extends runtime.Types.Extensions.Intern
   products?: boolean | Prisma.SellerProfile$productsArgs<ExtArgs>
   analytics?: boolean | Prisma.SellerProfile$analyticsArgs<ExtArgs>
   _count?: boolean | Prisma.SellerProfileCountOutputTypeDefaultArgs<ExtArgs>
+}
+export type SellerProfileIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+}
+export type SellerProfileIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 
 export type $SellerProfilePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -887,6 +906,30 @@ export interface SellerProfileDelegate<ExtArgs extends runtime.Types.Extensions.
   createMany<T extends SellerProfileCreateManyArgs>(args?: Prisma.SelectSubset<T, SellerProfileCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
+   * Create many SellerProfiles and returns the data saved in the database.
+   * @param {SellerProfileCreateManyAndReturnArgs} args - Arguments to create many SellerProfiles.
+   * @example
+   * // Create many SellerProfiles
+   * const sellerProfile = await prisma.sellerProfile.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many SellerProfiles and only return the `id`
+   * const sellerProfileWithIdOnly = await prisma.sellerProfile.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends SellerProfileCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, SellerProfileCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SellerProfilePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
    * Delete a SellerProfile.
    * @param {SellerProfileDeleteArgs} args - Arguments to delete one SellerProfile.
    * @example
@@ -949,6 +992,36 @@ export interface SellerProfileDelegate<ExtArgs extends runtime.Types.Extensions.
    * 
    */
   updateMany<T extends SellerProfileUpdateManyArgs>(args: Prisma.SelectSubset<T, SellerProfileUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more SellerProfiles and returns the data updated in the database.
+   * @param {SellerProfileUpdateManyAndReturnArgs} args - Arguments to update many SellerProfiles.
+   * @example
+   * // Update many SellerProfiles
+   * const sellerProfile = await prisma.sellerProfile.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more SellerProfiles and only return the `id`
+   * const sellerProfileWithIdOnly = await prisma.sellerProfile.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends SellerProfileUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, SellerProfileUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SellerProfilePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one SellerProfile.
@@ -1386,6 +1459,29 @@ export type SellerProfileCreateManyArgs<ExtArgs extends runtime.Types.Extensions
 }
 
 /**
+ * SellerProfile createManyAndReturn
+ */
+export type SellerProfileCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SellerProfile
+   */
+  select?: Prisma.SellerProfileSelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the SellerProfile
+   */
+  omit?: Prisma.SellerProfileOmit<ExtArgs> | null
+  /**
+   * The data used to create many SellerProfiles.
+   */
+  data: Prisma.SellerProfileCreateManyInput | Prisma.SellerProfileCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SellerProfileIncludeCreateManyAndReturn<ExtArgs> | null
+}
+
+/**
  * SellerProfile update
  */
 export type SellerProfileUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1427,6 +1523,36 @@ export type SellerProfileUpdateManyArgs<ExtArgs extends runtime.Types.Extensions
    * Limit how many SellerProfiles to update.
    */
   limit?: number
+}
+
+/**
+ * SellerProfile updateManyAndReturn
+ */
+export type SellerProfileUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SellerProfile
+   */
+  select?: Prisma.SellerProfileSelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the SellerProfile
+   */
+  omit?: Prisma.SellerProfileOmit<ExtArgs> | null
+  /**
+   * The data used to update SellerProfiles.
+   */
+  data: Prisma.XOR<Prisma.SellerProfileUpdateManyMutationInput, Prisma.SellerProfileUncheckedUpdateManyInput>
+  /**
+   * Filter which SellerProfiles to update
+   */
+  where?: Prisma.SellerProfileWhereInput
+  /**
+   * Limit how many SellerProfiles to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SellerProfileIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

@@ -149,54 +149,10 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
-export const UserOrderByRelevanceFieldEnum = {
-  id: 'id',
-  email: 'email',
-  passwordHash: 'passwordHash',
-  name: 'name'
+export const QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
 } as const
 
-export type UserOrderByRelevanceFieldEnum = (typeof UserOrderByRelevanceFieldEnum)[keyof typeof UserOrderByRelevanceFieldEnum]
-
-
-export const SellerProfileOrderByRelevanceFieldEnum = {
-  id: 'id',
-  userId: 'userId',
-  storeName: 'storeName',
-  gstin: 'gstin',
-  storeAddress: 'storeAddress'
-} as const
-
-export type SellerProfileOrderByRelevanceFieldEnum = (typeof SellerProfileOrderByRelevanceFieldEnum)[keyof typeof SellerProfileOrderByRelevanceFieldEnum]
-
-
-export const LogisticsProfileOrderByRelevanceFieldEnum = {
-  id: 'id',
-  userId: 'userId',
-  companyName: 'companyName',
-  licenseNo: 'licenseNo'
-} as const
-
-export type LogisticsProfileOrderByRelevanceFieldEnum = (typeof LogisticsProfileOrderByRelevanceFieldEnum)[keyof typeof LogisticsProfileOrderByRelevanceFieldEnum]
-
-
-export const ProductOrderByRelevanceFieldEnum = {
-  id: 'id',
-  storeId: 'storeId',
-  name: 'name',
-  description: 'description',
-  keywords: 'keywords',
-  sku: 'sku'
-} as const
-
-export type ProductOrderByRelevanceFieldEnum = (typeof ProductOrderByRelevanceFieldEnum)[keyof typeof ProductOrderByRelevanceFieldEnum]
-
-
-export const StoreAnalyticsOrderByRelevanceFieldEnum = {
-  id: 'id',
-  storeId: 'storeId',
-  topSearches: 'topSearches'
-} as const
-
-export type StoreAnalyticsOrderByRelevanceFieldEnum = (typeof StoreAnalyticsOrderByRelevanceFieldEnum)[keyof typeof StoreAnalyticsOrderByRelevanceFieldEnum]
+export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
 

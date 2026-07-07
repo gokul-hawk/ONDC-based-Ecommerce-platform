@@ -239,7 +239,6 @@ export type LogisticsProfileOrderByWithRelationInput = {
   baseCharge?: Prisma.SortOrder
   perKmCharge?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
-  _relevance?: Prisma.LogisticsProfileOrderByRelevanceInput
 }
 
 export type LogisticsProfileWhereUniqueInput = Prisma.AtLeast<{
@@ -346,12 +345,6 @@ export type LogisticsProfileUncheckedUpdateManyInput = {
 export type LogisticsProfileNullableScalarRelationFilter = {
   is?: Prisma.LogisticsProfileWhereInput | null
   isNot?: Prisma.LogisticsProfileWhereInput | null
-}
-
-export type LogisticsProfileOrderByRelevanceInput = {
-  fields: Prisma.LogisticsProfileOrderByRelevanceFieldEnum | Prisma.LogisticsProfileOrderByRelevanceFieldEnum[]
-  sort: Prisma.SortOrder
-  search: string
 }
 
 export type LogisticsProfileCountOrderByAggregateInput = {
@@ -483,7 +476,25 @@ export type LogisticsProfileSelect<ExtArgs extends runtime.Types.Extensions.Inte
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["logisticsProfile"]>
 
+export type LogisticsProfileSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  userId?: boolean
+  companyName?: boolean
+  licenseNo?: boolean
+  baseCharge?: boolean
+  perKmCharge?: boolean
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+}, ExtArgs["result"]["logisticsProfile"]>
 
+export type LogisticsProfileSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  userId?: boolean
+  companyName?: boolean
+  licenseNo?: boolean
+  baseCharge?: boolean
+  perKmCharge?: boolean
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+}, ExtArgs["result"]["logisticsProfile"]>
 
 export type LogisticsProfileSelectScalar = {
   id?: boolean
@@ -496,6 +507,12 @@ export type LogisticsProfileSelectScalar = {
 
 export type LogisticsProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "companyName" | "licenseNo" | "baseCharge" | "perKmCharge", ExtArgs["result"]["logisticsProfile"]>
 export type LogisticsProfileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+}
+export type LogisticsProfileIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+}
+export type LogisticsProfileIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 
@@ -629,6 +646,30 @@ export interface LogisticsProfileDelegate<ExtArgs extends runtime.Types.Extensio
   createMany<T extends LogisticsProfileCreateManyArgs>(args?: Prisma.SelectSubset<T, LogisticsProfileCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
+   * Create many LogisticsProfiles and returns the data saved in the database.
+   * @param {LogisticsProfileCreateManyAndReturnArgs} args - Arguments to create many LogisticsProfiles.
+   * @example
+   * // Create many LogisticsProfiles
+   * const logisticsProfile = await prisma.logisticsProfile.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many LogisticsProfiles and only return the `id`
+   * const logisticsProfileWithIdOnly = await prisma.logisticsProfile.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends LogisticsProfileCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, LogisticsProfileCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LogisticsProfilePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
    * Delete a LogisticsProfile.
    * @param {LogisticsProfileDeleteArgs} args - Arguments to delete one LogisticsProfile.
    * @example
@@ -691,6 +732,36 @@ export interface LogisticsProfileDelegate<ExtArgs extends runtime.Types.Extensio
    * 
    */
   updateMany<T extends LogisticsProfileUpdateManyArgs>(args: Prisma.SelectSubset<T, LogisticsProfileUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more LogisticsProfiles and returns the data updated in the database.
+   * @param {LogisticsProfileUpdateManyAndReturnArgs} args - Arguments to update many LogisticsProfiles.
+   * @example
+   * // Update many LogisticsProfiles
+   * const logisticsProfile = await prisma.logisticsProfile.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more LogisticsProfiles and only return the `id`
+   * const logisticsProfileWithIdOnly = await prisma.logisticsProfile.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends LogisticsProfileUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, LogisticsProfileUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LogisticsProfilePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one LogisticsProfile.
@@ -1125,6 +1196,29 @@ export type LogisticsProfileCreateManyArgs<ExtArgs extends runtime.Types.Extensi
 }
 
 /**
+ * LogisticsProfile createManyAndReturn
+ */
+export type LogisticsProfileCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LogisticsProfile
+   */
+  select?: Prisma.LogisticsProfileSelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the LogisticsProfile
+   */
+  omit?: Prisma.LogisticsProfileOmit<ExtArgs> | null
+  /**
+   * The data used to create many LogisticsProfiles.
+   */
+  data: Prisma.LogisticsProfileCreateManyInput | Prisma.LogisticsProfileCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LogisticsProfileIncludeCreateManyAndReturn<ExtArgs> | null
+}
+
+/**
  * LogisticsProfile update
  */
 export type LogisticsProfileUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1166,6 +1260,36 @@ export type LogisticsProfileUpdateManyArgs<ExtArgs extends runtime.Types.Extensi
    * Limit how many LogisticsProfiles to update.
    */
   limit?: number
+}
+
+/**
+ * LogisticsProfile updateManyAndReturn
+ */
+export type LogisticsProfileUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LogisticsProfile
+   */
+  select?: Prisma.LogisticsProfileSelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the LogisticsProfile
+   */
+  omit?: Prisma.LogisticsProfileOmit<ExtArgs> | null
+  /**
+   * The data used to update LogisticsProfiles.
+   */
+  data: Prisma.XOR<Prisma.LogisticsProfileUpdateManyMutationInput, Prisma.LogisticsProfileUncheckedUpdateManyInput>
+  /**
+   * Filter which LogisticsProfiles to update
+   */
+  where?: Prisma.LogisticsProfileWhereInput
+  /**
+   * Limit how many LogisticsProfiles to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LogisticsProfileIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
