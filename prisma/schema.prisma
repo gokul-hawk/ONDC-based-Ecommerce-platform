@@ -1,10 +1,10 @@
 datasource db {
-  provider = "postgresql" // Swapped from mysql
-  url      = env("POSTGRES_PRISMA_URL") // Connection string optimized for Vercel
+  provider = "postgresql" 
 }
 
 generator client {
-  provider = "prisma-client-js"
+  provider = "prisma-client"        
+  output   = "../src/generated" 
 }
 
 enum Role {
