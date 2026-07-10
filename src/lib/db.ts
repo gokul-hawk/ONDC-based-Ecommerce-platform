@@ -1,28 +1,22 @@
-import { PrismaClient } from "@/generated/client";
+import { PrismaClient } from '../generated/client'; 
+import { PrismaPg } from '@prisma/adapter-pg';
+import pg from 'pg';
 
-const globalForPrisma = globalThis as unknown as {
-  prisma: PrismaClient | undefined;
+const prismaClientSingleton = () => {
+  const pool = new pg.Pool({ 
+    connectionString: process.env.POSTGRES_PRISMA_URL_PRISMA_DATABASE_URL 
+  });
+  const adapter = new PrismaPg(pool);
+
+  return new PrismaClient({ adapter });
 };
 
-function createPrismaClient() {
-  // If Vercel tries to build statically and env variables aren't injected yet,
-  // we handle it gracefully so the build doesn't crash.
-  if (process.env.NEXT_PHASE === "phase-production-build" && !process.env.POSTGRES_PRISMA_URL) {
-    console.warn("⚠️ Skipping Prisma initialization during static build phase.");
-    return null as unknown as PrismaClient;
-  }
-
-  const accelerateUrl = process.env.PRISMA_ACCELERATE_URL ?? "";
-
-  return new PrismaClient({
-    // Prisma's client options require accelerateUrl in this project setup.
-    accelerateUrl,
-    log: process.env.NODE_ENV === "development" ? ["query", "error", "warn"] : ["error"],
-  });
+declare global {
+  var prismaGlobal: undefined | ReturnType<typeof prismaClientSingleton>;
 }
 
-// Export the instance safely using the global singleton pattern to prevent 
-// active connection leaks during hot-reloading.
-export const db = globalForPrisma.prisma ?? createPrismaClient();
+// 1. Rename the instance to 'db' to match the rest of your app
+export const db = globalThis.prismaGlobal ?? prismaClientSingleton();
 
-if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = db;
+// 2. Keep the development environment singleton check using 'db'
+if (process.env.NODE_ENV !== 'production') globalThis.prismaGlobal = db;
